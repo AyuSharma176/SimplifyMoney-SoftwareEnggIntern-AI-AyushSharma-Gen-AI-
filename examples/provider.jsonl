@@ -1,0 +1,6 @@
+{"event_id":"e1","user_id":"alice","order_id":"o1","charge_id":"d1","type":"debit"}
+{"event_id":"e1","user_id":"alice","order_id":"o1","charge_id":"d1","type":"debit"}
+{"event_id":"e2","user_id":"alice","order_id":"o1","charge_id":"d1","type":"confirmation"}
+{"event_id":"e3","user_id":"alice","order_id":"o1","charge_id":"d2","type":"debit"}
+{"event_id":"e4","user_id":"alice","order_id":"o1","charge_id":"d2","type":"confirmation"}
+{"event_id":"e5","user_id":"alice","order_id":"o2","charge_id":"d3","type":"debit"}
