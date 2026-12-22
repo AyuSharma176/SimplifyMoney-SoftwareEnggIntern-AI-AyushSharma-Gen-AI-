@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d32">
+  <title>AURUM | Digital gold simulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">Skip to dashboard</a>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <div class="brand-group">
+        <a class="brand" href="/" aria-label="AURUM dashboard"><span aria-hidden="true" class="brand-mark"></span>AURUM</a>
+        <span class="simulation">Simulation</span>
+      </div>
+      <div class="service-status" aria-label="Service status">
+        <span id="feed" class="status-pill" data-tone="neutral">Checking price feed</span>
+        <span id="ai-status" class="status-pill" data-tone="neutral">Checking AI</span>
+      </div>
+      <div class="account">
+        <span class="identity-label">Demo user <strong id="identity">Connecting</strong></span>
+        <button type="button" id="new" data-lock>New user</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="dashboard">
+    <div class="page-intro">
+      <div><h1>Gold desk</h1><p>Explore digital gold, review purchases and manage SIPs.</p></div>
+      <span class="sim-date" id="today"></span>
+    </div>
+    <div id="alert" class="notice" role="alert" hidden></div>
+    <div id="feedback" class="notice success" role="status" hidden></div>
+    <div class="dashboard-grid">
+      <div class="desk">
+        <section class="panel chat" aria-labelledby="chat-title">
+          <div class="panel-head chat-head">
+            <div class="assistant-mark" aria-hidden="true">A</div>
+            <div><h2 id="chat-title">Aurum assistant</h2><p>English · हिन्दी · Hinglish</p></div>
+          </div>
+          <div id="thread" role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></div>
+          <div id="typing" class="typing" role="status" hidden>Aurum is responding<span aria-hidden="true">…</span></div>
+          <div class="chat-bottom">
+            <div class="quick" aria-label="Suggested questions">
+              <button type="button" data-lock data-q="How much gold can I buy for 500 rupees?">₹500 estimate</button>
+              <button type="button" data-lock data-q="Buy gold worth 333.33 rupees">Buy ₹333.33</button>
+              <button type="button" data-lock data-q="SIP of Rs 100 daily">₹100 daily SIP</button>
+            </div>
+            <form id="compose">
+              <label class="sr-only" for="message">Message</label>
+              <textarea id="message" rows="2" maxlength="500" placeholder="Ask about gold or set up a SIP…" aria-describedby="compose-hint" required></textarea>
+              <button type="submit" id="send" class="primary" data-lock>Send <span aria-hidden="true">↑</span></button>
+            </form>
+            <p class="compose-hint" id="compose-hint">Enter sends. Shift + Enter adds a line.</p>
+          </div>
+        </section>
+        <section class="panel review" id="pending" tabindex="-1" aria-labelledby="review-title" hidden>
+          <div class="panel-head"><h2 id="review-title">Review and confirm</h2></div>
+          <div id="offers"></div>
+        </section>
+      </div>
+
+      <div class="portfolio">
+        <section class="vault" aria-labelledby="portfolio-title">
+          <h2 id="portfolio-title">Simulated portfolio</h2>
+          <p class="vault-label">Gold held</p>
+          <p class="balance"><span id="grams">—</span> <span class="unit">g</span></p>
+          <dl class="metrics">
+            <div><dt>Total paid incl. GST</dt><dd id="total">—</dd></div>
+            <div><dt>Simulated price</dt><dd id="rate">—</dd></div>
+            <div><dt>Transactions</dt><dd id="transactions">—</dd></div>
+            <div><dt>Active SIPs</dt><dd id="active-plans">—</dd></div>
+          </dl>
+        </section>
+        <section class="panel activity" aria-labelledby="activity-title">
+          <div class="panel-head activity-head">
+            <h2 id="activity-title">Account activity</h2>
+            <button type="button" id="refresh" data-lock>Refresh</button>
+          </div>
+          <div class="tabs" role="group" aria-label="Account activity view">
+            <button type="button" data-view="ledger" aria-controls="rows" aria-pressed="true">Ledger</button>
+            <button type="button" data-view="plans" aria-controls="rows" aria-pressed="false">SIPs</button>
+            <button type="button" data-view="events" aria-controls="rows" aria-pressed="false">Event log</button>
+          </div>
+          <div class="event-filter" id="event-filter" hidden>
+            <label for="event-search">Search events</label>
+            <input type="search" id="event-search" placeholder="Event, request or transaction ID">
+            <span id="event-count" class="subtle" aria-live="polite"></span>
+          </div>
+          <div id="rows" tabindex="0" aria-label="Activity records"><p class="empty">Loading account activity…</p></div>
+        </section>
+      </div>
+    </div>
+    <details class="panel controls">
+      <summary>Developer simulation controls</summary>
+      <div class="actions">
+        <button type="button" data-lock data-days="1">Advance 1 day</button>
+        <button type="button" data-lock data-days="3">Advance 3 days</button>
+        <button type="button" data-lock data-days="0">Run due now</button>
+        <button type="button" data-lock id="toggle">Change price feed</button>
+      </div>
+    </details>
+    <footer class="footer">
+      <p>All transactions are simulated. Use fictional details in chat.</p>
+      <div><a href="/docs">API reference</a><a href="/openapi.json">OpenAPI schema</a></div>
+    </footer>
+  </main>
+</body>
+</html>
