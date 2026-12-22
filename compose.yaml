@@ -1,0 +1,17 @@
+services:
+  gold:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ledger:/app/data
+    environment:
+      - GEMINI_API_KEY
+      - GEMINI_MODEL
+      - AI_ENABLED
+      - AI_TIMEOUT_SECONDS
+      - GOLD_LLM_URL
+      - GOLD_LLM_KEY
+      - GOLD_MODEL
+volumes:
+  ledger:
